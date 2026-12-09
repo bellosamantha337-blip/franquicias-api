@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: franquicias-api
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/franquicias}
+      auto-index-creation: true
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  level:
+    com.franquicias.api: INFO
