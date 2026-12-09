@@ -1,0 +1,4 @@
+atlas_public_key  = "xxxxxxxx"
+atlas_private_key = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+atlas_org_id      = "xxxxxxxxxxxxxxxxxxxxxxxx"
+db_password       = "cambia-esta-clave"

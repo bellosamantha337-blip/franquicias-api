@@ -1,0 +1,58 @@
+@base = http://localhost:8080/api/v1/franchises
+@franchiseId = reemplazar
+@branchId = reemplazar
+@productId = reemplazar
+
+### Crear franquicia
+POST {{base}}
+Content-Type: application/json
+
+{ "name": "Frisby" }
+
+### Listar franquicias
+GET {{base}}
+
+### Consultar franquicia
+GET {{base}}/{{franchiseId}}
+
+### Actualizar nombre de la franquicia
+PATCH {{base}}/{{franchiseId}}/name
+Content-Type: application/json
+
+{ "name": "Frisby Colombia" }
+
+### Agregar sucursal
+POST {{base}}/{{franchiseId}}/branches
+Content-Type: application/json
+
+{ "name": "Centro" }
+
+### Actualizar nombre de la sucursal
+PATCH {{base}}/{{franchiseId}}/branches/{{branchId}}/name
+Content-Type: application/json
+
+{ "name": "Centro Internacional" }
+
+### Agregar producto
+POST {{base}}/{{franchiseId}}/branches/{{branchId}}/products
+Content-Type: application/json
+
+{ "name": "Pollo apanado", "stock": 25 }
+
+### Modificar stock
+PATCH {{base}}/{{franchiseId}}/branches/{{branchId}}/products/{{productId}}/stock
+Content-Type: application/json
+
+{ "stock": 60 }
+
+### Actualizar nombre del producto
+PATCH {{base}}/{{franchiseId}}/branches/{{branchId}}/products/{{productId}}/name
+Content-Type: application/json
+
+{ "name": "Pollo apanado x4" }
+
+### Producto con mas stock por sucursal
+GET {{base}}/{{franchiseId}}/top-stock-products
+
+### Eliminar producto
+DELETE {{base}}/{{franchiseId}}/branches/{{branchId}}/products/{{productId}}
